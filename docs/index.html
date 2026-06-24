@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpecForge | AI Product Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">SpecForge <span>— Architect</span></div>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar-left">
+            <div class="panel">
+                <h2 class="panel-title">Concept Lab</h2>
+                <div class="field-group">
+                    <label>Startup Vision</label>
+                    <textarea id="ideaInput" placeholder="Describe your product idea (e.g., 'An AI-powered recipe generator for food waste')..."></textarea>
+                </div>
+                <button class="btn-primary" id="generateBtn" onclick="processGeneration()">
+                    <span id="btnText">Generate Documentation</span>
+                </button>
+                <div id="statusNote" class="status-note">Generate a product spec from your idea.</div>
+                <div class="export-group">
+                    <button class="btn-icon" onclick="exportToPDF()">📄 Export PDF</button>
+                    <button class="btn-icon" onclick="copyMarkdown()">📋 Copy MD</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <div class="tabs-container">
+                <button class="tab active" onclick="switchTab('prd')">PRD</button>
+                <button class="tab" onclick="switchTab('roadmap')">Roadmap</button>
+                <button class="tab" onclick="switchTab('arch')">Architecture</button>
+                <button class="tab" onclick="switchTab('db')">Schema</button>
+            </div>
+            
+            <div class="canvas">
+                <div id="emptyState" class="state-view">
+                    <div class="icon-circle">🏗️</div>
+                    <h3>Engine is idle</h3>
+                    <p>Enter your startup concept on the left to generate technical specs.</p>
+                </div>
+
+                <div id="loadingState" class="state-view" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Generating technical documentation via Gemini AI...</p>
+                </div>
+
+                <div id="resultState" class="doc-view" style="display: none;">
+                    <div id="prdContent" class="tab-content active">
+                        <h1 class="doc-title">Product Requirements</h1>
+                        <section class="doc-section">
+                            <h3>Project Summary</h3>
+                            <p id="summaryText"></p>
+                        </section>
+                        <section class="doc-section">
+                            <h3>Key Features</h3>
+                            <ul id="featureList" class="rich-list"></ul>
+                        </section>
+                    </div>
+
+                    <div id="roadmapContent" class="tab-content">
+                        <h1 class="doc-title">Phase Roadmap</h1>
+                        <div class="roadmap-grid" id="roadmapGrid">
+                            </div>
+                    </div>
+
+                    <div id="archContent" class="tab-content">
+                        <h1 class="doc-title">System Architecture</h1>
+                        <div class="diagram-mock" id="archDesc">
+                            </div>
+                    </div>
+
+                    <div id="dbContent" class="tab-content">
+                        <h1 class="doc-title">Database Schema</h1>
+                        <pre class="code-block" id="dbCode"></pre>
+                    </div>
+
+                    <div id="techStackContent" class="tab-content" style="display: none;">
+                        <h1 class="doc-title">Technical Stack</h1>
+                        <div class="tech-grid">
+                            <div class="tech-card">
+                                <label>Frontend</label>
+                                <div id="stackFrontAlt" class="stack-val">—</div>
+                            </div>
+                            <div class="tech-card">
+                                <label>Backend</label>
+                                <div id="stackBackAlt" class="stack-val">—</div>
+                            </div>
+                            <div class="tech-card">
+                                <label>Database</label>
+                                <div id="stackDbAlt" class="stack-val">—</div>
+                            </div>
+                            <div class="tech-card">
+                                <label>Infrastructure</label>
+                                <div id="stackCloudAlt" class="stack-val">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar-right">
+            <div class="tech-card">
+                <div class="tech-header">Technical Stack</div>
+                <div class="tech-body">
+                    <div class="tech-item">
+                        <label>Frontend</label>
+                        <div id="stackFront" class="stack-val">—</div>
+                    </div>
+                    <div class="tech-item">
+                        <label>Backend</label>
+                        <div id="stackBack" class="stack-val">—</div>
+                    </div>
+                    <div class="tech-item">
+                        <label>Database</label>
+                        <div id="stackDb" class="stack-val">—</div>
+                    </div>
+                    <div class="tech-item">
+                        <label>Infrastructure</label>
+                        <div id="stackCloud" class="stack-val">—</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Hidden div for full PDF generation -->
+    <div id="fullSpecForPDF" style="display: none;"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
